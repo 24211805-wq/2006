@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCSIT MentorHub — Peer-Tutoring & Academic Consultation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </span>
+        <span>
+          FCSIT MentorHub
+          <span class="brand-sub">Group FIVESIGHT · WIA2006 Prototype</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab is-active" data-view="browse" type="button">Browse Slots</button>
+        <button class="nav-tab" data-view="bookings" type="button">
+          My Bookings
+          <span class="badge-count" id="bookingBadge">0</span>
+        </button>
+        <button class="nav-tab" data-view="publish" type="button">Mentor Console</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Universiti Malaya · FCSIT Academic Support</span>
+          <h1>Book consultations <span class="grad">without email chaos.</span></h1>
+          <p class="hero-lead">
+            A unified scheduling portal where lecturers and peer tutors publish weekly availability, and students reserve conflict-free slots with their coding questions attached.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="#catalogue" class="btn btn-primary">Explore Available Slots</a>
+            <button class="btn btn-secondary" type="button" id="heroPublishBtn">Publish a Slot (Tutor)</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong id="statOpen">0</strong><span>Open Slots</span></div>
+            <div class="stat"><strong id="statMentors">6</strong><span>Active Mentors</span></div>
+            <div class="stat"><strong id="statBooked">0</strong><span>Booked Sessions</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Next available sessions preview">
+          <div class="hero-card-head">
+            <span class="hero-card-title">Upcoming Open Slots</span>
+            <span class="live-dot">Live Sync</span>
+          </div>
+          <div id="heroPreviewList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="catalogue">
+      <div class="container">
+        <!-- View 1: Browse Slots -->
+        <div class="view-panel is-active" id="view-browse">
+          <div class="toolbar" role="search">
+            <div class="field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input class="input" id="searchInput" type="search" placeholder="Search course code (e.g. WIA2006), topic, or mentor..." />
+            </div>
+
+            <select class="select" id="roleFilter" aria-label="Filter by role">
+              <option value="all">All Roles</option>
+              <option value="Lecturer">Lecturers Only</option>
+              <option value="Peer Tutor">Peer Tutors Only</option>
+            </select>
+
+            <select class="select" id="modeFilter" aria-label="Filter by mode">
+              <option value="all">All Modes</option>
+              <option value="Physical">Physical (FCSIT)</option>
+              <option value="Online">Online (Teams / Meet)</option>
+            </select>
+
+            <button class="btn btn-secondary" type="button" id="resetFiltersBtn">Reset</button>
+          </div>
+
+          <div class="grid" id="slotsGrid"></div>
+        </div>
+
+        <!-- View 2: My Bookings -->
+        <div class="view-panel" id="view-bookings">
+          <div class="panel-head">
+            <div>
+              <h2>My Bookings</h2>
+              <p>Track confirmed peer-tutoring and lecturer consultations. Cancel any slot to release it immediately.</p>
+            </div>
+            <button class="btn btn-secondary" type="button" id="backToBrowseBtn">+ Book Another Slot</button>
+          </div>
+          <div class="booking-list" id="bookingsList"></div>
+        </div>
+
+        <!-- View 3: Mentor Console -->
+        <div class="view-panel" id="view-publish">
+          <div class="panel-head">
+            <div>
+              <h2>Mentor Availability Console</h2>
+              <p>Simulated Lecturer / Peer Tutor view — publish a new weekly slot and it appears immediately in Browse Slots.</p>
+            </div>
+          </div>
+
+          <form class="form-card" id="publishForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pubName">Mentor / Lecturer Name</label>
+                <input class="input" id="pubName" required placeholder="e.g. Dr. Amir Hakim" />
+              </div>
+              <div class="form-group">
+                <label for="pubRole">Role</label>
+                <select class="select" id="pubRole">
+                  <option value="Peer Tutor">Peer Tutor</option>
+                  <option value="Lecturer">Lecturer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pubCourse">Course Code</label>
+                <input class="input" id="pubCourse" required placeholder="e.g. WIA2006" />
+              </div>
+              <div class="form-group">
+                <label for="pubCourseTitle">Course / Topic</label>
+                <input class="input" id="pubCourseTitle" required placeholder="e.g. DFD & ERD Clinic" />
+              </div>
+              <div class="form-group">
+                <label for="pubDate">Day & Date</label>
+                <select class="select" id="pubDate" required></select>
+              </div>
+              <div class="form-group">
+                <label for="pubTime">Time Window</label>
+                <input class="input" id="pubTime" required placeholder="e.g. 14:00 – 14:45" />
+              </div>
+              <div class="form-group">
+                <label for="pubMode">Session Mode</label>
+                <select class="select" id="pubMode">
+                  <option value="Physical">Physical</option>
+                  <option value="Online">Online</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pubLocation">Venue / Meeting Link</label>
+                <input class="input" id="pubLocation" required placeholder="e.g. Block A, Room 2.14" />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Publish Availability Slot</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>FCSIT MentorHub — Peer-Tutoring &amp; Academic Consultation System</span>
+      <span>WIA2006 Systems Analysis, Modelling and Design · Group FIVESIGHT (OCC 04)</span>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Confirm Session Booking</h3>
+          <span style="font-size:0.82rem; color:var(--text-muted);">Prevent double-booking by reserving this slot now.</span>
+        </div>
+        <button class="btn btn-secondary" type="button" id="closeModalBtn" style="padding:6px 10px;">Close</button>
+      </div>
+
+      <div class="modal-summary" id="modalSummary"></div>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input class="input" id="studentName" required placeholder="e.g. Ali bin Ahmad" />
+          </div>
+          <div class="form-group">
+            <label for="studentMatric">Matric No.</label>
+            <input class="input" id="studentMatric" required placeholder="e.g. 24041234" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="studyQuery">Study Query / Question</label>
+          <textarea class="textarea" id="studyQuery" rows="3" required placeholder="Describe the coding bug, concept, or assignment question you want to discuss..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="queryFile">Attach Reference File (optional)</label>
+          <input class="input" id="queryFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.zip,.java,.py,.cpp" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" id="cancelModalBtn">Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
